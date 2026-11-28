@@ -1,0 +1,311 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 3,
+  "final_space": true,
+  "shell_integration": true,
+  "console_title_template": "{{ if .Root }}[admin] {{ end }}{{ .Folder }}{{ if .Segments.Git.HEAD }} ({{ .Segments.Git.HEAD }}){{ end }}",
+  "palette": {
+    "crust": "#11111b",
+    "base": "#1e1e2e",
+    "surface": "#313244",
+    "surface2": "#45475a",
+    "overlay": "#9399b2",
+    "subtext": "#a6adc8",
+    "text": "#cdd6f4",
+    "blue": "#89b4fa",
+    "lavender": "#b4befe",
+    "sapphire": "#74c7ec",
+    "sky": "#89dceb",
+    "teal": "#94e2d5",
+    "green": "#a6e3a1",
+    "yellow": "#f9e2af",
+    "peach": "#fab387",
+    "maroon": "#eba0ac",
+    "red": "#f38ba8",
+    "mauve": "#cba6f7",
+    "pink": "#f5c2e7"
+  },
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "os",
+          "style": "diamond",
+          "leading_diamond": "\ue0b6",
+          "background": "p:surface2",
+          "foreground": "p:text",
+          "properties": {
+            "windows": "\ue70f"
+          },
+          "template": " {{ .Icon }} "
+        },
+        {
+          "type": "session",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "p:surface2",
+          "foreground": "p:subtext",
+          "template": "\uf007 {{ .UserName }}{{ if .SSHSession }}@{{ .HostName }} \uf120 SSH{{ end }} "
+        },
+        {
+          "type": "root",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "p:red",
+          "foreground": "p:crust",
+          "template": " \uf132 admin "
+        },
+        {
+          "type": "path",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "p:blue",
+          "foreground": "p:crust",
+          "properties": {
+            "style": "agnoster_short",
+            "max_depth": 3,
+            "home_icon": "\uf015 ~",
+            "folder_icon": "\u2026",
+            "folder_separator_icon": " \ue0b1 ",
+            "mapped_locations_enabled": true,
+            "mapped_locations": {
+              "H:/gitrepo": "\ue702",
+              "~/Documents/repos": "\ue702",
+              "~/CLionProjects": "\ue61d CLion",
+              "~/GolandProjects": "\ue627 GoLand",
+              "~/RiderProjects": "\ue77f Rider"
+            }
+          },
+          "template": " {{ .Path }} "
+        },
+        {
+          "type": "git",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "p:green",
+          "background_templates": [
+            "{{ if or (gt .Ahead 0) (gt .Behind 0) }}p:sky{{ end }}",
+            "{{ if and (.Working.Changed) (.Staging.Changed) }}p:peach{{ end }}",
+            "{{ if .Working.Changed }}p:yellow{{ end }}",
+            "{{ if .Staging.Changed }}p:teal{{ end }}"
+          ],
+          "foreground": "p:crust",
+          "properties": {
+            "fetch_status": true,
+            "fetch_upstream_icon": true,
+            "fetch_stash_count": true,
+            "fetch_worktree_count": true
+          },
+          "template": " {{ if .UpstreamIcon }}{{ .UpstreamIcon }}{{ end }}{{ if gt (len .Ref) 26 }}\ue0a0 {{ trunc 26 .Ref }}\u2026{{ else }}{{ .HEAD }}{{ end }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} \u2502{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \uf0c7 {{ .StashCount }}{{ end }}{{ if gt .WorktreeCount 0 }} \uf1bb {{ .WorktreeCount }}{{ end }}{{ if .Commit.Sha }} \uf417 {{ trunc 7 .Commit.Sha }}{{ end }} "
+        },
+        {
+          "type": "project",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "p:surface",
+          "foreground": "p:subtext",
+          "template": " \uf487 {{ if .Version }}{{ .Version }}{{ else }}{{ .Name }}{{ end }} "
+        },
+        {
+          "type": "dotnet",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "p:surface",
+          "foreground": "p:mauve",
+          "properties": {
+            "display_mode": "context",
+            "fetch_version": true,
+            "home_enabled": false
+          },
+          "cache": {
+            "duration": "24h",
+            "strategy": "folder"
+          },
+          "template": " \ue77f{{ if .Full }} {{ .Full }}{{ end }} "
+        },
+        {
+          "type": "golang",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "p:surface",
+          "foreground": "p:sky",
+          "properties": {
+            "display_mode": "context",
+            "fetch_version": true,
+            "home_enabled": false
+          },
+          "cache": {
+            "duration": "24h",
+            "strategy": "folder"
+          },
+          "template": " \ue627{{ if .Full }} {{ .Full }}{{ end }} "
+        },
+        {
+          "type": "node",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "p:surface",
+          "foreground": "p:green",
+          "properties": {
+            "display_mode": "context",
+            "fetch_version": true,
+            "fetch_package_manager": true,
+            "home_enabled": false
+          },
+          "cache": {
+            "duration": "24h",
+            "strategy": "folder"
+          },
+          "template": " \ue718{{ if .Full }} {{ .Full }}{{ end }}{{ if .PackageManagerIcon }} {{ .PackageManagerIcon }}{{ end }} "
+        },
+        {
+          "type": "python",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "p:surface",
+          "foreground": "p:yellow",
+          "properties": {
+            "display_mode": "context",
+            "fetch_version": true,
+            "fetch_virtual_env": true,
+            "home_enabled": false
+          },
+          "cache": {
+            "duration": "24h",
+            "strategy": "folder"
+          },
+          "template": " \ue73c{{ if .Full }} {{ .Full }}{{ end }}{{ if .Venv }} ({{ .Venv }}){{ end }} "
+        },
+        {
+          "type": "php",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "p:surface",
+          "foreground": "p:lavender",
+          "properties": {
+            "display_mode": "context",
+            "fetch_version": true,
+            "home_enabled": false
+          },
+          "cache": {
+            "duration": "24h",
+            "strategy": "folder"
+          },
+          "template": " \ue73d{{ if .Full }} {{ .Full }}{{ end }} "
+        },
+        {
+          "type": "java",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "p:surface",
+          "foreground": "p:maroon",
+          "properties": {
+            "display_mode": "context",
+            "fetch_version": true,
+            "home_enabled": false
+          },
+          "cache": {
+            "duration": "24h",
+            "strategy": "folder"
+          },
+          "template": " \ue738{{ if .Full }} {{ .Full }}{{ end }} "
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "right",
+      "overflow": "hide",
+      "segments": [
+        {
+          "type": "upgrade",
+          "style": "plain",
+          "foreground": "p:peach",
+          "template": "  \uf062 oh-my-posh {{ .Latest }}"
+        },
+        {
+          "type": "shell",
+          "style": "plain",
+          "foreground": "p:overlay",
+          "template": "  \uf120 {{ .Name }} {{ .Version }}"
+        },
+        {
+          "type": "sysinfo",
+          "style": "plain",
+          "foreground": "p:sapphire",
+          "foreground_templates": [
+            "{{ if gt .PhysicalPercentUsed 90.0 }}p:red{{ end }}",
+            "{{ if gt .PhysicalPercentUsed 75.0 }}p:yellow{{ end }}"
+          ],
+          "template": "  \uf2db {{ round .PhysicalPercentUsed 0 }}%"
+        },
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "p:green",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}p:red{{ end }}"
+          ],
+          "properties": {
+            "always_enabled": true
+          },
+          "template": "  {{ if gt .Code 0 }}\uf071 {{ .Code }}{{ else }}\u2713{{ end }}"
+        },
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "p:peach",
+          "properties": {
+            "threshold": 250,
+            "style": "round"
+          },
+          "template": "  \uf252 {{ .FormattedMs }}"
+        },
+        {
+          "type": "time",
+          "style": "plain",
+          "foreground": "p:overlay",
+          "properties": {
+            "time_format": "15:04:05"
+          },
+          "template": "  \uf017 {{ .CurrentDate | date .Format }}"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "p:green",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}p:red{{ end }}"
+          ],
+          "properties": {
+            "always_enabled": true
+          },
+          "template": "\u276f"
+        }
+      ]
+    }
+  ],
+  "transient_prompt": {
+    "background": "transparent",
+    "foreground": "p:green",
+    "foreground_templates": [
+      "{{ if gt .Code 0 }}p:red{{ end }}"
+    ],
+    "template": "\u276f "
+  },
+  "secondary_prompt": {
+    "background": "transparent",
+    "foreground": "p:overlay",
+    "template": "\u276f\u276f "
+  }
+}
