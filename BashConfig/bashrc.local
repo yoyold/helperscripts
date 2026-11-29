@@ -1,0 +1,65 @@
+# ======================================================================
+#  Bash-Konfiguration (Linux)
+#  Prompt : Oh My Posh  ->  ~/.config/oh-my-posh/lukas.omp.json
+#  Gegenstueck zu PSConfig/PowerShell/Microsoft.PowerShell_profile.ps1
+#
+#  Einbinden am Ende der ~/.bashrc:
+#    [ -f "$HOME/git/helperscripts/BashConfig/bashrc.local" ] \
+#      && . "$HOME/git/helperscripts/BashConfig/bashrc.local"
+# ======================================================================
+
+# Nur in einer interaktiven Shell: bei scp/rsync/CI wuerde jede Ausgabe
+# hier das Protokoll zerschiessen.
+case $- in
+    *i*) ;;
+      *) return;;
+esac
+
+# --- Prompt ------------------------------------------------------------
+# Hinweis: "transient_prompt" aus der Theme-Config greift in bash nur mit
+# ble.sh (https://github.com/akinomyoga/ble.sh). Ohne ble.sh wird der
+# Block ignoriert, der restliche Prompt ist identisch zu pwsh.
+OMP_CONFIG="$HOME/.config/oh-my-posh/lukas.omp.json"
+if command -v oh-my-posh >/dev/null 2>&1 && [ -f "$OMP_CONFIG" ]; then
+    eval "$(oh-my-posh init bash --config "$OMP_CONFIG")"
+fi
+
+# --- History -----------------------------------------------------------
+HISTSIZE=20000            # entspricht -MaximumHistoryCount 20000
+HISTFILESIZE=20000
+HISTCONTROL=ignoreboth    # keine Duplikate, keine Zeilen mit Leerzeichen
+shopt -s histappend       # parallele Shells ueberschreiben sich nicht
+shopt -s checkwinsize
+
+# --- Readline: Navigation wie mit PSReadLine ---------------------------
+# Pfeiltasten filtern die History nach dem bereits getippten Praefix.
+bind '"\e[A": history-search-backward' 2>/dev/null
+bind '"\e[B": history-search-forward'  2>/dev/null
+# Tab zeigt alle Treffer sofort statt erst beim zweiten Druck.
+bind 'set show-all-if-ambiguous on'    2>/dev/null
+bind 'set completion-ignore-case on'   2>/dev/null
+bind 'set colored-stats on'            2>/dev/null
+# Inline-Vorschlaege (PSReadLine -PredictionSource) kann bash nicht von
+# Haus aus - das wuerde ble.sh oder fzf nachruesten.
+
+# --- Ordner hervorheben, Farbe wie im Theme (Catppuccin blue) ----------
+export LS_COLORS="${LS_COLORS}:di=1;38;2;137;180;250"
+
+# --- Komfort-Funktionen (Gegenstueck zum pwsh-Profil) ------------------
+alias ll='ls -lAh --color=auto'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias repos='cd "$HOME/git"'
+
+alias gs='git status --short --branch'
+alias gd='git diff'
+alias glog='git log --oneline --graph --decorate -20'
+
+# "which" wird hier absichtlich nicht ueberschrieben: Skripte verlassen
+# sich auf das Original. Fuer den Zweck aus dem pwsh-Profil gibt es
+# "type -P <name>".
+
+mkcd() {
+    [ -z "$1" ] && { echo "mkcd: Pfad fehlt" >&2; return 1; }
+    mkdir -p -- "$1" && cd -- "$1" || return 1
+}
