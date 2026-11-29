@@ -73,6 +73,7 @@
             "mapped_locations_enabled": true,
             "mapped_locations": {
               "H:/gitrepo": "\ue702",
+              "~/git": "\ue702",
               "~/Documents/repos": "\ue702",
               "~/CLionProjects": "\ue61d CLion",
               "~/GolandProjects": "\ue627 GoLand",
