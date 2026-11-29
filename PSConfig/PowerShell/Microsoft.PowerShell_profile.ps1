@@ -1,7 +1,7 @@
 #Requires -Version 7.0
 # ======================================================================
 #  PowerShell-Profil (pwsh 7)
-#  Prompt : Oh My Posh  ->  ~\.config\oh-my-posh\lukas.omp.json
+#  Prompt : Oh My Posh  ->  ~/.config/oh-my-posh/lukas.omp.json
 #  Backup des alten Profils: Microsoft.PowerShell_profile.ps1.bak-2026-11-28
 # ======================================================================
 
@@ -23,7 +23,7 @@ Register-ArgumentCompleter -Native -CommandName git -ScriptBlock {
 }
 
 # --- Prompt ------------------------------------------------------------
-$OmpConfig = Join-Path $HOME '.config\oh-my-posh\lukas.omp.json'
+$OmpConfig = Join-Path $HOME '.config' 'oh-my-posh' 'lukas.omp.json'
 if ((Get-Command oh-my-posh -ErrorAction SilentlyContinue) -and (Test-Path $OmpConfig)) {
     oh-my-posh init pwsh --config $OmpConfig | Invoke-Expression
 
@@ -74,7 +74,10 @@ $PSStyle.FileInfo.Directory = "`e[1;38;2;137;180;250m"
 function ll    { Get-ChildItem -Force @args }
 function ..    { Set-Location .. }
 function ...   { Set-Location ../.. }
-function repos { Set-Location 'H:\gitrepo' }
+function repos {
+    if ($IsWindows) { Set-Location 'H:\gitrepo' }
+    else            { Set-Location (Join-Path $HOME 'git') }
+}
 
 function gs    { git status --short --branch }
 function gd    { git diff @args }
